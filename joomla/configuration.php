@@ -1,5 +1,6 @@
 <?php
-class JConfig {
+class JConfig
+{
 	public $offline = false;
 	public $offline_message = 'Ce site est en maintenance.<br />Veuillez revenir ultérieurement, merci.';
 	public $display_offline_message = 1;
@@ -13,11 +14,11 @@ class JConfig {
 	public $debug = false;
 	public $debug_lang = false;
 	public $debug_lang_const = true;
-	public $dbtype = 'pgsql';
+	public $dbtype = 'mysqli';
 	public $host = 'localhost';
-	public $user = 'postgres';
-	public $password = 'N@thou26';
-	public $db = 'HAL_SHS';
+	public $user = 'root';
+	public $password = '';
+	public $db = 'joomla_aa';
 	public $dbprefix = 'jml_';
 	public $dbencryption = 0;
 	public $dbsslverifyservercert = false;
