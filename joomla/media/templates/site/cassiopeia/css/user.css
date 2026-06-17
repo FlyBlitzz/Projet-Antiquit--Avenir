@@ -1,9 +1,4 @@
-/* ==========================================================================
-Antiquité‑Avenir – Cassiopeia user.css (refactor)
-Objectif : rendu identique desktop + mobile
-========================================================================== */
-
-/* --- Variables ----------------------------------------------------------- */
+/* --- Variables --- */
 :root {
   --aa-green: #24890d;
   --aa-light-green: #41a62a;
@@ -11,7 +6,7 @@ Objectif : rendu identique desktop + mobile
   --aa-white: #fff;
 }
 
-/* --- Base / typographie / liens ----------------------------------------- */
+/* --- Base / typographie / liens --- */
 html,
 body {
   height: 100%;
@@ -20,7 +15,6 @@ body {
 a {
   color: var(--aa-green);
   text-decoration: none !important;
-  /* conservé: Cassiopeia remet parfois underline */
 }
 
 a:hover,
@@ -38,7 +32,7 @@ a:active {
   color: var(--aa-light-green);
 }
 
-/* --- Structure page / grille / footer collé en bas ---------------------- */
+/* --- Structure page / grille / footer collé en bas --- */
 body.wrapper-static {
   min-height: 100vh !important;
   display: flex !important;
@@ -52,7 +46,6 @@ body.wrapper-static>footer.container-footer {
   flex: 0 0 auto !important;
 }
 
-/* Cassiopeia: on enlève le “boxed layout” */
 .site,
 .site-grid {
   max-width: none !important;
@@ -78,7 +71,7 @@ body.wrapper-static>footer.container-footer {
   margin: 0 !important;
 }
 
-/* --- Header / logo ------------------------------------------------------ */
+/* --- Header / logo --- */
 .container-header {
   background: var(--aa-black) !important;
   box-shadow: none !important;
@@ -104,7 +97,7 @@ body.wrapper-static>footer.container-footer {
   /* évite un “espace baseline” sous l’image */
 }
 
-/* --- Sidebar droite ------------------------------------------------------ */
+/* --- Sidebar droite --- */
 .container-sidebar-right .card {
   background: transparent !important;
   border: 0 !important;
@@ -168,7 +161,6 @@ ul.latestnews>li:last-child {
   box-shadow: none;
 }
 
-/* Conserve ton rendu actuel (input “court” dans la sidebar) */
 .container-sidebar-right .mod-finder input.form-control {
   width: 306px !important;
   height: 23px !important;
@@ -176,7 +168,7 @@ ul.latestnews>li:last-child {
   line-height: normal !important;
 }
 
-/* --- Footer ------------------------------------------------------------- */
+/* --- Footer --- */
 footer.container-footer {
   background: var(--aa-black) !important;
   color: var(--aa-white) !important;
@@ -230,9 +222,9 @@ footer.container-footer ul.mod-menu li.current>a {
   color: var(--aa-green) !important;
 }
 
-/* ==========================================================================
-Desktop ≥ 992px
-========================================================================== */
+/* ================
+  Desktop ≥ 992px
+=================== */
 @media (min-width: 992px) {
   .site-grid {
     grid-template-columns: minmax(0, 1fr) 366px !important;
@@ -345,7 +337,7 @@ Desktop ≥ 992px
     color: var(--aa-green) !important;
   }
 
-  /* Hover/focus niveau 1 (doit être après pour s'appliquer aussi aux actifs) */
+  /* Hover/focus niveau 1 */
   .container-header ul.metismenu>li:hover>a,
   .container-header ul.metismenu>li:focus-within>a {
     background-color: var(--aa-green) !important;
@@ -366,7 +358,7 @@ Desktop ≥ 992px
     filter: none !important;
   }
 
-  /* Caret niveau 1 (deeper) */
+  /* Caret niveau 1 */
   .container-header ul.metismenu>li.deeper.parent>a {
     display: flex !important;
     flex-direction: column !important;
@@ -405,7 +397,6 @@ Desktop ≥ 992px
     border-top-color: var(--aa-white) !important;
   }
 
-  /* Petite bande “tampon” pour éviter la fermeture au survol */
   .container-header ul.metismenu>li.deeper.parent>a::before {
     content: "" !important;
     position: absolute;
@@ -523,9 +514,9 @@ Desktop ≥ 992px
   }
 }
 
-/* ==========================================================================
-Mobile ≤ 991px
-========================================================================== */
+/* ==============
+  Mobile ≤ 991px
+================= */
 @media (max-width: 991px) {
   .container-header {
     position: sticky;
