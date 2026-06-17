@@ -1,0 +1,825 @@
+/* --- Variables ----------------------------------------------------------- */
+:root {
+  --aa-green: #24890d;
+  --aa-light-green: #41a62a;
+  --aa-black: #000;
+  --aa-white: #fff;
+}
+
+/* --- Base / typographie / liens ----------------------------------------- */
+html,
+body {
+  height: 100%;
+}
+
+a {
+  color: var(--aa-green);
+  text-decoration: none !important;
+  /* conservé: Cassiopeia remet parfois underline */
+}
+
+a:hover,
+a:active {
+  color: var(--aa-light-green);
+  text-decoration: none;
+}
+
+/* Utilisé surtout sur vues blog/listes (titres cliquables) */
+.entry-title a {
+  color: var(--aa-black);
+}
+
+.entry-title a:hover {
+  color: var(--aa-light-green);
+}
+
+/* --- Structure page / grille / footer collé en bas ---------------------- */
+body.wrapper-static {
+  min-height: 100vh !important;
+  display: flex !important;
+  flex-direction: column !important;
+  margin: 0 !important;
+  padding: 0 !important;
+}
+
+body.wrapper-static>footer.container-footer {
+  margin-top: auto !important;
+  flex: 0 0 auto !important;
+}
+
+/* Cassiopeia: on enlève le “boxed layout” */
+.site,
+.site-grid {
+  max-width: none !important;
+  width: 100% !important;
+  border-radius: 0 !important;
+  box-shadow: none !important;
+}
+
+/* Grille globale */
+.site-grid {
+  margin: 0 !important;
+  padding: 0 !important;
+  width: 100% !important;
+  min-height: auto !important;
+  align-items: stretch !important;
+}
+
+.site-grid>.grid-child {
+  padding: 0 !important;
+}
+
+.grid-child {
+  margin: 0 !important;
+}
+
+/* --- Header / logo ------------------------------------------------------ */
+.container-header {
+  background: var(--aa-black) !important;
+  box-shadow: none !important;
+}
+
+.container-header .grid-child {
+  padding: 0;
+}
+
+.container-header .container-nav {
+  justify-content: flex-start !important;
+  gap: clamp(1rem, 1.8vw, 1.8rem);
+  padding: 0;
+}
+
+.container-nav p {
+  margin-bottom: 0;
+}
+
+.aa-logo-link {
+  text-decoration: none !important;
+  line-height: 0;
+  /* évite un “espace baseline” sous l’image */
+}
+
+/* --- Sidebar droite ------------------------------------------------------ */
+.container-sidebar-right .card {
+  background: transparent !important;
+  border: 0 !important;
+  box-shadow: none !important;
+  margin: 0 !important;
+}
+
+.container-sidebar-right .card-body {
+  padding: 0 !important;
+}
+
+.container-sidebar-right .card-header,
+.container-sidebar-right h3,
+.container-sidebar-right h6 {
+  text-transform: uppercase;
+  letter-spacing: .02em;
+  background: transparent !important;
+  border: 0 !important;
+  border-top: 5px solid var(--aa-black) !important;
+  font-size: 14px;
+  font-weight: 900;
+  margin: 0 0 18px;
+  padding: 7px 0 0;
+  border-radius: 0;
+}
+
+ul.latestnews {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+ul.latestnews>li {
+  padding: 9px 0 8px;
+  border-bottom: 1px solid #d9d9d9;
+}
+
+ul.latestnews>li:last-child {
+  border-bottom: 0;
+}
+
+.mod-list li {
+  padding: 0;
+}
+
+/* Finder */
+.mod-finder input[type="search"],
+.mod-finder input[type="text"] {
+  width: 100% !important;
+  max-width: 100% !important;
+  box-sizing: border-box;
+  border-color: rgba(0, 0, 0, 0.1);
+  font-size: 16px;
+  border-radius: 2px;
+  padding: 1px 2px 2px 4px;
+}
+
+.mod-finder input[type="search"]:focus,
+.mod-finder input[type="text"]:focus {
+  border-color: rgba(0, 0, 0, 0.3);
+  box-shadow: none;
+}
+
+/* Conserve ton rendu actuel (input “court” dans la sidebar) */
+.container-sidebar-right .mod-finder input.form-control {
+  width: 306px !important;
+  height: 23px !important;
+  min-height: 23px !important;
+  line-height: normal !important;
+}
+
+/* --- Footer ------------------------------------------------------------- */
+footer.container-footer {
+  background: var(--aa-black) !important;
+  color: var(--aa-white) !important;
+  width: 100% !important;
+  max-width: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  border: 0 !important;
+  box-shadow: none !important;
+}
+
+footer.container-footer>.grid-child {
+  display: flex !important;
+  justify-content: center !important;
+  align-items: center !important;
+  padding: 18px 3rem !important;
+  width: 100% !important;
+  max-width: none !important;
+  margin: 0 !important;
+}
+
+footer.container-footer ul.mod-menu {
+  width: auto !important;
+  list-style: none !important;
+  margin: 0 !important;
+  padding: 0 !important;
+  display: flex !important;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+  align-items: center;
+  justify-content: center !important;
+}
+
+footer.container-footer ul.mod-menu a {
+  color: var(--aa-white) !important;
+  text-decoration: none !important;
+  text-transform: uppercase;
+  font-weight: 600;
+  font-size: 12px;
+  padding: 0 !important;
+}
+
+footer.container-footer ul.mod-menu a:hover,
+footer.container-footer ul.mod-menu a:focus {
+  color: var(--aa-green) !important;
+  background: transparent !important;
+}
+
+footer.container-footer ul.mod-menu li.active>a,
+footer.container-footer ul.mod-menu li.current>a {
+  color: var(--aa-green) !important;
+}
+
+/* ==========================================================================
+Desktop ≥ 992px
+========================================================================== */
+@media (min-width: 992px) {
+  .site-grid {
+    grid-template-columns: minmax(0, 1fr) 366px !important;
+    gap: 0 !important;
+    padding: 0 !important;
+    margin: 0 !important;
+  }
+
+  .site-grid>.grid-child.container-component {
+    grid-column: 1 / 2 !important;
+    padding: 2.5rem 3rem !important;
+  }
+
+  .site-grid>.grid-child.container-sidebar-right {
+    grid-column: 2 / 3 !important;
+    padding: 72px 30px 24px !important;
+  }
+
+  /* header/footer full width */
+  .site-grid>.grid-child:not(.container-component):not(.container-sidebar-right) {
+    grid-column: 1 / -1 !important;
+    padding: 0 !important;
+  }
+
+  .container-sidebar-right .sidebar-right:first-child {
+    margin: 0 0 48px !important;
+  }
+
+  /* Logo */
+  .aa-logo-link img {
+    height: 72px;
+    max-height: 72px;
+    width: auto;
+    object-fit: contain;
+    display: block;
+    padding-bottom: 1px;
+  }
+
+  /* Navbar */
+  .container-header,
+  .container-header .container-nav {
+    overflow: visible !important;
+  }
+
+  .container-header .navbar {
+    min-height: 73px;
+    padding: 0 !important;
+    margin: 0 !important;
+    float: none !important;
+    flex-wrap: nowrap;
+    font-size: 11px;
+  }
+
+  .container-header .navbar-collapse {
+    flex-basis: auto;
+    flex-grow: 1;
+  }
+
+  /* MetisMenu – niveau 1 */
+  .container-header ul.metismenu {
+    display: flex;
+    align-items: stretch;
+    gap: 1.4rem;
+    margin: 0;
+    padding: 0;
+  }
+
+  .metismenu.mod-menu .metismenu-item {
+    padding: 0;
+  }
+
+  .container-header ul.metismenu>li {
+    position: relative;
+  }
+
+  .container-header ul.metismenu>li>a {
+    height: 73px;
+    display: flex !important;
+    align-items: center;
+    padding: 0 10px;
+    color: var(--aa-white) !important;
+    text-decoration: none !important;
+    text-transform: uppercase;
+    font-weight: 600;
+    font-size: 13px;
+    white-space: nowrap;
+    line-height: 73px;
+    background-color: var(--aa-black) !important;
+  }
+
+  /* Item spécial “Antiquité Avenir” */
+  .container-header ul.metismenu>li.item-133>a {
+    white-space: normal !important;
+    line-height: 1.1 !important;
+    text-align: center !important;
+    max-width: 11ch;
+    overflow-wrap: normal !important;
+    word-break: normal !important;
+    display: flex !important;
+    flex-direction: column !important;
+    justify-content: center !important;
+    width: 140px !important;
+    height: 73px !important;
+  }
+
+  /* Actif au repos (texte vert sur fond noir) */
+  .container-header ul.metismenu>li.active>a,
+  .container-header ul.metismenu>li.current>a {
+    background-color: var(--aa-black) !important;
+    color: var(--aa-green) !important;
+  }
+
+  /* Hover/focus niveau 1 (doit être après pour s'appliquer aussi aux actifs) */
+  .container-header ul.metismenu>li:hover>a,
+  .container-header ul.metismenu>li:focus-within>a {
+    background-color: var(--aa-green) !important;
+    color: var(--aa-white) !important;
+  }
+
+  /* Pas de toggler en desktop */
+  .container-header ul.metismenu button.mm-toggler {
+    display: none !important;
+  }
+
+  /* Enlève les icônes par défaut de Cassiopeia */
+  .container-header ul.metismenu>li>a::after,
+  .container-header ul.metismenu>li>a::before {
+    background: none !important;
+    -webkit-mask: none !important;
+    mask: none !important;
+    filter: none !important;
+  }
+
+  /* Caret niveau 1 (deeper) */
+  .container-header ul.metismenu>li.deeper.parent>a {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 4px !important;
+    align-items: center;
+    justify-content: center;
+    box-sizing: border-box;
+    position: relative;
+    padding-bottom: 18px !important;
+  }
+
+  .container-header ul.metismenu>li.deeper.parent>a::after {
+    content: "" !important;
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    bottom: 8px;
+    width: 0;
+    height: 0;
+    border-left: 6px solid transparent !important;
+    border-right: 6px solid transparent !important;
+    border-top: 7px solid var(--aa-white) !important;
+    opacity: 1 !important;
+    margin: 0 !important;
+  }
+
+  /* Flèche niveau 1: verte quand actif (au repos) */
+  .container-header ul.metismenu>li.active.deeper.parent>a::after,
+  .container-header ul.metismenu>li.current.deeper.parent>a::after {
+    border-top-color: var(--aa-green) !important;
+  }
+
+  /* Flèche: blanche au hover/focus-within (y compris si actif) */
+  .container-header ul.metismenu>li.deeper.parent:hover>a::after,
+  .container-header ul.metismenu>li.deeper.parent:focus-within>a::after {
+    border-top-color: var(--aa-white) !important;
+  }
+
+  /* Petite bande “tampon” pour éviter la fermeture au survol */
+  .container-header ul.metismenu>li.deeper.parent>a::before {
+    content: "" !important;
+    position: absolute;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    height: 18px;
+    background-color: inherit !important;
+  }
+
+  /* Sous-menu niveau 2 */
+  .container-header ul.metismenu>li>ul.mm-collapse {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    z-index: 9999;
+    background: var(--aa-green) !important;
+    border: 0 !important;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: none !important;
+    min-width: 69px !important;
+    max-width: 340px !important;
+    width: max-content !important;
+    overflow: visible !important;
+  }
+
+  .container-header ul.metismenu>li:hover>ul.mm-collapse,
+  .container-header ul.metismenu>li:focus-within>ul.mm-collapse {
+    display: inline-block !important;
+  }
+
+  .container-header ul.metismenu ul.mm-collapse>li>a {
+    display: block !important;
+    width: 100% !important;
+    box-sizing: border-box;
+    padding: 14px 16px;
+    color: var(--aa-white) !important;
+    text-decoration: none !important;
+    text-transform: uppercase;
+    font-weight: 600;
+    font-size: 12px;
+    line-height: 1.2;
+    white-space: normal;
+  }
+
+  /* Niveau 2 “deeper” (flyout à droite) */
+  .container-header ul.metismenu ul.mm-collapse>li.deeper.parent>a {
+    position: relative;
+    display: block !important;
+    padding-bottom: 14px !important;
+    padding-right: 34px !important;
+  }
+
+  .container-header ul.metismenu ul.mm-collapse>li.deeper.parent>a::after {
+    content: "" !important;
+    position: absolute !important;
+    right: 14px !important;
+    top: 50% !important;
+    transform: translateY(-50%) !important;
+    width: 0;
+    height: 0;
+    border-top: 6px solid transparent !important;
+    border-bottom: 6px solid transparent !important;
+    border-left: 7px solid var(--aa-white) !important;
+    opacity: 1 !important;
+  }
+
+  /* Niveau 3 container (flyout) */
+  .container-header ul.metismenu>li>ul.mm-collapse>li {
+    position: relative !important;
+  }
+
+  .container-header ul.metismenu>li>ul.mm-collapse>li>ul.mm-collapse {
+    position: absolute !important;
+    top: 0 !important;
+    left: 100% !important;
+    z-index: 10000 !important;
+    background: var(--aa-green) !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    display: none !important;
+    width: max-content !important;
+    min-width: 69px !important;
+    max-width: 340px !important;
+  }
+
+  .container-header ul.metismenu>li>ul.mm-collapse>li:hover>ul.mm-collapse,
+  .container-header ul.metismenu>li>ul.mm-collapse>li:focus-within>ul.mm-collapse {
+    display: block !important;
+  }
+
+  /* Hover items niveau 2/3 */
+  .container-header ul.metismenu ul.mm-collapse>li:hover>a,
+  .container-header ul.metismenu ul.mm-collapse>li:focus-within>a,
+  .container-header ul.metismenu ul.mm-collapse ul.mm-collapse>li>a:hover,
+  .container-header ul.metismenu ul.mm-collapse ul.mm-collapse>li>a:focus {
+    background: var(--aa-light-green) !important;
+    color: var(--aa-white) !important;
+  }
+
+  .container-header ul.metismenu ul.mm-collapse ul.mm-collapse {
+    display: none !important;
+    margin: 0;
+    padding: 0;
+    width: 100% !important;
+    min-width: 0 !important;
+  }
+
+  .container-header ul.metismenu ul.mm-collapse ul.mm-collapse>li>a {
+    padding: 10px !important;
+    text-decoration: none !important;
+    border-bottom: 0 !important;
+  }
+}
+
+/* ==========================================================================
+Mobile ≤ 991px
+========================================================================== */
+@media (max-width: 991px) {
+  .container-header {
+    position: sticky;
+    top: 0;
+    z-index: 10000;
+  }
+
+  .container-header .container-nav {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    flex-wrap: wrap !important;
+    gap: 0 !important;
+    padding: 0 !important;
+    position: relative !important;
+  }
+
+  .container-header .navbar {
+    margin: 0 !important;
+    padding: 0 !important;
+    flex: 1 1 auto !important;
+    justify-content: flex-end !important;
+    position: static !important;
+    width: 100% !important;
+    align-items: flex-start !important;
+  }
+
+  /* Hamburger */
+  .container-header .navbar-toggler {
+    position: absolute !important;
+    top: 50% !important;
+    transform: translateY(-50%) !important;
+    right: 0;
+    margin: 0 !important;
+    z-index: 20000 !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    width: 73px !important;
+    height: 73px !important;
+    padding: 0 !important;
+    color: var(--aa-white) !important;
+    border: none;
+    border-radius: 0;
+    opacity: 1 !important;
+    visibility: visible !important;
+    cursor: pointer;
+    overflow: hidden;
+    text-align: center;
+  }
+
+  .container-header .navbar-toggler .icon-menu {
+    display: none !important;
+  }
+
+  .container-header .navbar-toggler::before {
+    content: "" !important;
+    display: block !important;
+    width: 22px !important;
+    height: 2px !important;
+    background: currentColor !important;
+    box-shadow: 0 -7px 0 currentColor, 0 7px 0 currentColor !important;
+  }
+
+  .container-header .navbar-toggler:hover {
+    box-shadow: none;
+    background: #444;
+  }
+
+  .container-header .navbar,
+  .container-header .navbar-collapse,
+  .container-header .navbar-toggler {
+    border: 0 !important;
+    box-shadow: none !important;
+  }
+
+  .container-header .navbar-toggler:focus,
+  .container-header .navbar-toggler:focus-visible,
+  .container-header .navbar-toggler:active {
+    outline: 0 !important;
+    box-shadow: none !important;
+  }
+
+  /* Logo */
+  .aa-logo-link img {
+    height: 73px !important;
+  }
+
+  /* Panneau déroulant */
+  .container-header .navbar-collapse {
+    width: 100% !important;
+    flex-basis: 100% !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    position: absolute !important;
+    top: 100%;
+    left: 0;
+    right: 0;
+    z-index: 10001;
+    background: var(--aa-black) !important;
+    max-height: calc(100vh - 56px);
+    overflow: auto;
+    border-top: 0 !important;
+  }
+
+  /* Menu (accrodéon MetisMenu) */
+  .container-header ul.metismenu,
+  .container-header ul.metismenu * {
+    white-space: normal !important;
+  }
+
+  .container-header ul.metismenu a {
+    overflow: visible !important;
+    text-overflow: unset !important;
+    word-break: normal;
+    overflow-wrap: anywhere;
+  }
+
+  .container-header ul.metismenu {
+    display: block !important;
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 0 10px !important;
+  }
+
+  .container-header ul.metismenu>li>a {
+    height: auto !important;
+    line-height: 1.25 !important;
+    padding: 12px 16px !important;
+  }
+
+  .container-header .navbar-collapse ul.metismenu a {
+    color: var(--aa-white) !important;
+  }
+
+  /* Parents + togglers */
+  .container-header ul.metismenu li {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    align-items: center !important;
+    border-top: 1px solid rgba(255, 255, 255, 0.2);
+    padding: 0 !important;
+  }
+
+  .container-header ul.metismenu li.deeper.parent {
+    align-items: center !important;
+    justify-content: flex-start !important;
+  }
+
+  .container-header ul.metismenu li.deeper.parent>button.mm-toggler {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    align-self: center !important;
+    flex: 0 0 44px !important;
+    width: 44px !important;
+    min-width: 44px !important;
+    margin: 0 !important;
+    margin-inline-start: 0 !important;
+    position: relative !important
+  }
+
+  .container-header ul.metismenu button.mm-toggler-link::after {
+    margin-inline-start: 0 !important;
+    margin-left: 0 !important;
+  }
+
+  .container-header ul.metismenu li.deeper.parent>a {
+    flex: 1 1 auto !important;
+    min-width: 0 !important;
+    height: auto !important;
+    line-height: 1.2 !important;
+    padding: 7px 0 !important;
+    background-color: var(--aa-black) !important;
+    color: var(--aa-white) !important;
+    text-decoration: none !important;
+  }
+
+  .container-header ul.metismenu li.deeper.parent>a::before,
+  .container-header ul.metismenu li.deeper.parent>a::after {
+    content: none !important;
+    display: none !important;
+  }
+
+  .container-header ul.metismenu button.mm-toggler {
+    display: inline-flex !important;
+    align-items: center;
+    justify-content: center;
+    width: 44px !important;
+    min-width: 44px !important;
+    flex: 0 0 44px !important;
+    border: 0 !important;
+    background: transparent !important;
+    color: var(--aa-white) !important;
+    cursor: pointer;
+    z-index: 2;
+  }
+
+  .container-header ul.metismenu button.mm-toggler::after {
+    margin-inline-start: 0;
+  }
+
+  .container-header ul.metismenu li.deeper.parent>ul.mm-collapse {
+    flex-basis: 100% !important;
+    width: 100% !important;
+  }
+
+  /* Collapses */
+  .container-header ul.metismenu ul.mm-collapse {
+    position: static !important;
+    width: 100% !important;
+    min-width: 0 !important;
+    background: var(--aa-black) !important;
+    border: 0 !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    display: none !important;
+  }
+
+  .container-header ul.metismenu ul.mm-collapse>li>a {
+    display: block !important;
+    line-height: 1.25 !important;
+    padding: 7px 0 !important;
+    overflow-wrap: normal !important;
+    word-break: normal !important;
+    background: var(--aa-black) !important;
+    color: var(--aa-white) !important;
+    text-decoration: none !important;
+    width: 100% !important;
+    box-sizing: border-box;
+  }
+
+  .container-header ul.metismenu li.deeper.parent>ul.mm-collapse,
+  .container-header ul.metismenu ul.mm-collapse {
+    margin-left: 0 !important;
+    margin-inline-start: 0 !important;
+    padding-left: 0 !important;
+    width: 100% !important;
+    box-sizing: border-box;
+  }
+
+  /* Etats MetisMenu: ouvert + animation */
+  .container-header ul.metismenu button.mm-toggler[aria-expanded="true"]+ul.mm-collapsing,
+  .container-header ul.metismenu button.mm-toggler[aria-expanded="true"]+ul.mm-collapse,
+  .container-header ul.metismenu ul.mm-collapse.mm-show {
+    display: block !important;
+    margin-left: 20px !important;
+    width: calc(100% - 20px) !important;
+    box-sizing: border-box;
+  }
+
+  .container-header ul.metismenu ul.mm-collapse,
+  .container-header ul.metismenu ul.mm-collapse>li {
+    width: 100% !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    box-sizing: border-box;
+  }
+
+  .container-header ul.metismenu ul.mm-collapsing {
+    display: block !important;
+    overflow: hidden !important;
+    background: var(--aa-black) !important;
+  }
+
+  /* Layout contenu/sidebar sur mobile */
+  .site-grid {
+    grid-template-columns: 1fr !important;
+    min-height: auto !important;
+    align-items: start !important;
+  }
+
+  .site-grid>.grid-child.container-component {
+    grid-column: 1 / -1 !important;
+    grid-row: 1 !important;
+    padding: 1.25rem 1rem !important;
+    margin: 0 auto 48px !important;
+  }
+
+  .site-grid>.grid-child.container-sidebar-right {
+    grid-column: 1 / -1 !important;
+    grid-row: 2 !important;
+    padding: 48px 10px 0 !important;
+    border-top: 1px solid rgba(0, 0, 0, 0.1);
+    border-bottom: 1px solid rgba(0, 0, 0, 0.1);
+  }
+
+  .container-sidebar-right .sidebar-right {
+    margin: 0 0 48px !important;
+  }
+
+  .container-header ul.metismenu li.deeper.parent>ul.mm-collapse.mm-show,
+  .container-header ul.metismenu li.deeper.parent>ul.mm-collapsing {
+    flex-basis: calc(100% - 20px) !important;
+    width: calc(100% - 20px) !important;
+    box-sizing: border-box;
+  }
+
+  footer.container-footer>.grid-child {
+    padding: 16px 1rem !important;
+  }
+}
