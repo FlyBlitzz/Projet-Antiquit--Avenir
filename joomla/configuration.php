@@ -1,6 +1,5 @@
 <?php
-class JConfig
-{
+class JConfig {
 	public $offline = false;
 	public $offline_message = 'Ce site est en maintenance.<br />Veuillez revenir ultérieurement, merci.';
 	public $display_offline_message = 1;
@@ -30,7 +29,7 @@ class JConfig
 	public $live_site = '';
 	public $secret = 'FxdbbZOcX12JS7aV';
 	public $gzip = false;
-	public $error_reporting = 'default';
+	public $error_reporting = 'none';
 	public $helpurl = 'https://help.joomla.org/proxy?keyref=Help{major}{minor}:{keyref}&lang={langcode}';
 	public $offset = 'UTC';
 	public $cors = false;

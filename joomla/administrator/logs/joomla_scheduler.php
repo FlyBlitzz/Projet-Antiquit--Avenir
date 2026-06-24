@@ -29,3 +29,8 @@
 2026-06-17	06:34:29	INFO	La tâche #02 s'est terminée avec succès en 0.01 (net 0.02) secondes.
 2026-06-17	06:49:38	INFO	Tâche #03 'Update Notification' en cours d'exécution.
 2026-06-17	06:49:41	INFO	La tâche #03 s'est terminée avec succès en 3.10 (net 3.10) secondes.
+2026-06-23	06:56:05	INFO	Tâche #02 'Session GC' en cours d'exécution.
+2026-06-23	06:56:05	INFO	Tâche> SessionGC end
+2026-06-23	06:56:06	INFO	La tâche #02 s'est terminée avec succès en 0.00 (net 0.02) secondes.
+2026-06-23	06:56:13	INFO	Tâche #03 'Update Notification' en cours d'exécution.
+2026-06-23	06:56:17	INFO	La tâche #03 s'est terminée avec succès en 3.08 (net 3.08) secondes.
